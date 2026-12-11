@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this work or its formalization, please cite it as below."
+title: "Strongly rainbow-connected tournament systems without a transversal Hamilton cycle"
+type: software
+authors:
+  - given-names: "Linh V. H."
+    family-names: "Le"
+    orcid: "https://orcid.org/0009-0009-4743-5806"
+abstract: "In Section 5 of Hamilton transversals in tournaments (Combinatorica 44(6), 2024; arXiv:2307.00912), Chakraborti, Kim, Lee, and Seo conjectured that every set of n tournaments on n vertices which is strongly rainbow-connected has a transversal Hamilton cycle for every sufficiently large n. We disprove this conjecture by showing that for every n ≥ 7 there exists a strongly rainbow-connected set of n tournaments on n vertices that has"
+license: "Apache-2.0"
+repository-code: "https://github.com/linh-math-proofs/chakraborti-kim-lee-seo-strongly-rainbow-connected"
+date-released: "2026-12-11"
+keywords:
+  - "mathematics"
+  - "Lean 4"
+  - "Mathlib"
+  - "formal verification"
+references:
+  - type: article
+    title: "Hamilton transversals in tournaments"
+    identifiers:
+      - type: other
+        value: "arXiv:2307.00912"
+        description: "arXiv identifier of the source problem"
+    url: "https://arxiv.org/abs/2307.00912"
