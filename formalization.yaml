@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Strongly rainbow-connected tournament systems without a transversal Hamilton cycle"
-  description: "In Section 5 of Hamilton transversals in tournaments (Combinatorica 44(6), 2024; arXiv:2307.00912), Chakraborti, Kim, Lee, and Seo conjectured that every set of $n$ tournaments on $n$ vertices which is strongly rainbow-connected has a transversal Hamilton cycle for every sufficiently large $n$. We disprove this conjecture by showing that for every $n \\ge 7$ there exists a strongly rainbow-connected set of $n$ tournaments on $n$ vertices that has "
+  description: "In Section 5 of Hamilton transversals in tournaments (Combinatorica 44(6), 2024; arXiv:2307.00912), Chakraborti, Kim, Lee, and Seo conjectured that every set of n tournaments on n vertices which is strongly rainbow-connected has a transversal Hamilton cycle for every sufficiently large n. We disprove this conjecture by showing that for every n >= 7 there exists a strongly rainbow-connected set of n tournaments on n vertices that has no transversal Hamilton cycle. In addition to the self-contained proof, the main theorem is machine-checked in Lean 4 using only standard axioms."
   authors:
     - "Linh V. H. Le"
   license: "Apache-2.0"
@@ -12,7 +12,7 @@ project:
 
 classification:
   arxiv: ["math.CO"]
-  msc2020: ["05C20", "05C45", "05C15"]
+  msc2020: ["05C20", "05C38", "05C70"]
 
 sources:
   - title: "Strongly rainbow-connected tournament systems without a transversal Hamilton cycle"
@@ -22,21 +22,25 @@ sources:
     type: "original-proof"
     location: "https://github.com/linh-math-proofs/chakraborti-kim-lee-seo-strongly-rainbow-connected/blob/main/NOTE.pdf"
     relationship: "other"
-    note: "Accompanying mathematical note NOTE.pdf and 1-page proof-overview.pdf at repository root."
+    note: "Accompanying self-contained mathematical note NOTE.pdf at repository root."
     license: "Apache-2.0"
   - title: "Hamilton transversals in tournaments"
-    authors: ["Debsoumya Chakraborti", "Jaehoon Kim", "Hyunwoo Lee", "Jaehyeon Seo"]
+    authors:
+      - "Debsoumya Chakraborti"
+      - "Jaehoon Kim"
+      - "Hyunwoo Lee"
+      - "Jaehyeon Seo"
     id: "arxiv:2307.00912"
     type: "paper"
     location: "https://arxiv.org/abs/2307.00912"
     relationship: "background"
-    note: "Poses the Section 5 conjecture."
+    note: "Section 5 (p. 15) conjectures that for every sufficiently large n, every strongly rainbow-connected collection of n tournaments on n vertices contains a transversal directed Hamilton cycle. Disproved for every n >= 7."
     license: "unknown"
 
 related_formalizations: []
 
 status:
-  scope: "Complete, sorry-free Lean 4 formalization verified with Comparator using standard axioms (propext, Classical.choice, Quot.sound)."
+  scope: "Proves ¬ StronglyRainbowConnectedConjecture (with answer := false), i.e., for every n >= 7 there exists a strongly rainbow-connected collection of n tournaments on Fin n admitting no transversal Hamilton cycle. Checked using only standard Lean axioms (propext, Classical.choice, Quot.sound)."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -48,34 +52,34 @@ automation:
   methods:
     - method: "agent"
       models:
-        - "Claude (Anthropic)"
         - "Gemini (Google DeepMind)"
+        - "Claude (Anthropic)"
       framework: "AI-assisted theorem proving and Lean 4 formalization"
-      tool_setup: "Lean 4.35.0 formalization verified with Comparator."
+      tool_setup: "AI-assisted proof search, computational verification, and Lean 4 formalization verified with lake build, leanchecker, and Comparator."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "Linux workstation"
       prompting_notes: "n/a"
   spend_usd: "not tracked"
-  notes: "Mechanically verified with lake build and Comparator."
+  notes: "AI-assisted proof search, computational verification, and Lean 4 formalization using Google Gemini 4 (Carbon, Neon) and Anthropic Claude (Fable 5.2, Opus 5.5), verified with lake build, leanchecker, and Comparator using only standard axioms."
 
 fidelity:
-  divergences: "None."
+  divergences: "None; formalizes the exact Section 5 conjecture from Chakraborti, Kim, Lee, and Seo (Combinatorica 2024, arXiv:2307.00912) verbatim in Challenge.lean (with 0-indexed vertices Fin n corresponding to 1..n in NOTE.pdf)."
 
 review:
   status: "self-assessed"
   reviewers:
     - "Linh V. H. Le"
-  notes: "Verified against source paper and Lean specification."
+  notes: "Audited against the source problem statement and checked by Comparator."
 
 alignment:
   namespace: "ChakrabortiKimLeeSeo2307"
   statements:
-    - source: "Poses the Section 5 conjecture."
+    - source: "Strongly rainbow-connected tournament systems without a transversal Hamilton cycle"
       lean: "ChakrabortiKimLeeSeo2307.main_target"
       module: "Challenge"
       status: "proved"
-      note: "Proved in Solution.lean."
+      note: "Mechanically checked in Lean 4 via Comparator."
 
 acknowledgements: "Built on Lean 4 and Mathlib."

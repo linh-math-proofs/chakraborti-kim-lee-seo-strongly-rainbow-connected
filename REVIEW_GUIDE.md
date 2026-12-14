@@ -2,6 +2,7 @@
 
 This guide is for human readers auditing the formalization on GitHub without installing Lean. The accompanying mathematical exposition is in [`NOTE.pdf`](NOTE.pdf).
 
+- **Permanent archive (Zenodo Concept DOI):** [https://doi.org/10.5281/zenodo.24962958](https://doi.org/10.5281/zenodo.24962958)
 - **Source problem:** [arXiv:2307.00912](https://arxiv.org/abs/2307.00912)
 - **Pinned toolchain:** `leanprover/lean4:v4.35.0`, Mathlib `56a005855ea1`
 
@@ -143,10 +144,25 @@ end
 
 ## 2. Dictionary to the paper and mechanization boundary
 
-- **Formalized scope:** Complete, sorry-free Lean 4 formalization verified with Comparator using standard axioms (propext, Classical.choice, Quot.sound).
-- **Statement divergences from source paper:** None.
+| Lean | Paper |
+|---|---|
+| `ChakrabortiKimLeeSeo2307.IsTournament` | Tournament orientation on a vertex set V |
+| `ChakrabortiKimLeeSeo2307.HasRainbowPath` | Rainbow directed path between two vertices |
+| `ChakrabortiKimLeeSeo2307.IsStronglyRainbowConnected` | Strong rainbow-connectivity of a tournament collection |
+| `ChakrabortiKimLeeSeo2307.HasRainbowHamiltonCycle` | Existence of a transversal (rainbow) directed Hamilton cycle |
+| `ChakrabortiKimLeeSeo2307.StronglyRainbowConnectedConjecture` | Section 5 conjecture of Chakraborti, Kim, Lee, and Seo (Combinatorica 2024, arXiv:2307.00912) |
+| `ChakrabortiKimLeeSeo2307.ladderRel` | Explicit layered n-tournament counterexample family T^(n) for n >= 7 |
+| `ChakrabortiKimLeeSeo2307.ladderRel_src` | Lemma 2: T^(n) is strongly rainbow-connected for every n >= 7 |
+| `ChakrabortiKimLeeSeo2307.ladderRel_not_rhc` | Lemma 3: T^(n) has no transversal Hamilton cycle for every n >= 7 |
+| `ChakrabortiKimLeeSeo2307.main_target` | Theorem 1: negative resolution of the Section 5 conjecture (answer = false) |
+
+- **Formalized scope:** Proves ¬ StronglyRainbowConnectedConjecture (with answer := false), i.e., for every n >= 7 there exists a strongly rainbow-connected collection of n tournaments on Fin n admitting no transversal Hamilton cycle. Checked using only standard Lean axioms (propext, Classical.choice, Quot.sound).
+- **Mechanization boundary:** The full disproof (Theorem 1, Lemmas 1-3) is mechanized in Lean 4 using only standard axioms: Solution.lean assembles the negative settlement from Lane4LadderDisproof.lean and RainbowBasics.lean over Defs.lean. Three additional independent Lean disproof modules (Lane1HeightDisproof.lean, Lane2Disproof.lean, Lane3Disproof.lean) are also included in the repository.
+- **Statement divergences from source paper:** None; formalizes the exact Section 5 conjecture from Chakraborti, Kim, Lee, and Seo (Combinatorica 2024, arXiv:2307.00912) verbatim in Challenge.lean (with 0-indexed vertices Fin n corresponding to 1..n in NOTE.pdf).
 
 ## 3. Proof architecture and module map
+
+Defs.lean defines tournaments, rainbow paths, strong rainbow-connectivity, transversal Hamilton cycles, and StronglyRainbowConnectedConjecture (matching Challenge.lean). RainbowBasics.lean establishes walk-to-path reduction, cyclic shift and cut-exit lemmas, and the 3-into-2 pigeonhole contradiction. Lane4LadderDisproof.lean defines the layered tournament family ladderRel for all n >= 7, proves strong rainbow-connectivity via two explicit rainbow spanning paths, and rules out transversal Hamilton cycles via layer-crossing exhaustion and the 3-into-2 color obstruction. Solution.lean exports answer := false and main_target.
 
 Total Lean source: **8 modules** (**4,684 lines**).
 
@@ -165,6 +181,7 @@ Total Lean source: **8 modules** (**4,684 lines**).
 
 - **Static forbidden-token scan:** `files=8 violations=0` (strips Lean comments and string literals, then rejects `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, `csimp`, `skipKernelTC`, `Lean.Elab`, `Lean.Meta`, `IO.`, and `unsafeCast`; `Challenge.lean` target stubs exempt from `sorry` only).
 - **Kernel & Comparator replay:** Verified with `lake build`, `leanchecker`, and `lake comparator --paranoid` against `comparator.json`.
+- **CI mechanical preflight:** [`.github/workflows/palomar-preflight.yml`](.github/workflows/palomar-preflight.yml) runs Palomar's independent verification workflow on pushes to `main`.
 - **Companion numerical/finite sanity check:** [`scripts/verify_alt.py`](scripts/verify_alt.py) (Python 3 standard library only) (accompanies the paper proof for finite/numerical cross-checks; not a formal proof).
 - **Pinned Lake packages (`lake-manifest.json`):** `mathlib` (`56a005855e`), `plausible` (`dfa4f38190`), `LeanSearchClient` (`d6b4c7be5b`), `importGraph` (`a41f0e9a4d`), `proofwidgets` (`df72b022e5`), `aesop` (`4a174c490d`), `Qq` (`dce0ad79c4`), `batteries` (`66e469188f`), `Cli` (`c24fe6078c`)
 

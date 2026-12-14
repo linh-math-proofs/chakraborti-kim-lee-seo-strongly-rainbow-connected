@@ -1,6 +1,6 @@
-name = "attempt_ws"
+name = "proof_ws"
 version = "0.1.0"
-defaultTargets = ["Defs", "Solution"]
+defaultTargets = ["Defs", "Lane1HeightDisproof", "Lane2Disproof", "Lane3Disproof", "Lane4LadderDisproof", "RainbowBasics", "Solution"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -15,6 +15,26 @@ rev = "v4.35.0"
 [[lean_lib]]
 name = "Defs"
 roots = ["Defs"]
+
+[[lean_lib]]
+name = "Lane1HeightDisproof"
+roots = ["Lane1HeightDisproof"]
+
+[[lean_lib]]
+name = "Lane2Disproof"
+roots = ["Lane2Disproof"]
+
+[[lean_lib]]
+name = "Lane3Disproof"
+roots = ["Lane3Disproof"]
+
+[[lean_lib]]
+name = "Lane4LadderDisproof"
+roots = ["Lane4LadderDisproof"]
+
+[[lean_lib]]
+name = "RainbowBasics"
+roots = ["RainbowBasics"]
 
 [[lean_lib]]
 name = "Solution"
