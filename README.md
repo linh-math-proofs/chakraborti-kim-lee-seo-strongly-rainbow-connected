@@ -1,5 +1,7 @@
 # Strongly rainbow-connected tournament systems without a transversal Hamilton cycle
 
+[![Palomar Mechanical Preflight](https://github.com/linh-math-proofs/chakraborti-kim-lee-seo-strongly-rainbow-connected/actions/workflows/palomar-preflight.yml/badge.svg)](https://github.com/linh-math-proofs/chakraborti-kim-lee-seo-strongly-rainbow-connected/actions/workflows/palomar-preflight.yml)
+
 **Author:** Linh V. H. Le (ORCID: [0009-0009-4743-5806](https://orcid.org/0009-0009-4743-5806))  
 **Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.24962958](https://doi.org/10.5281/zenodo.24962958)  
 **Source Problem:** [arXiv:2307.00912](https://arxiv.org/abs/2307.00912)  
