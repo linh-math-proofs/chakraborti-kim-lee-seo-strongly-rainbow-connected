@@ -3,15 +3,21 @@
 [![Palomar Mechanical Preflight](https://github.com/linh-math-proofs/chakraborti-kim-lee-seo-strongly-rainbow-connected/actions/workflows/palomar-preflight.yml/badge.svg)](https://github.com/linh-math-proofs/chakraborti-kim-lee-seo-strongly-rainbow-connected/actions/workflows/palomar-preflight.yml)
 
 **Author:** Linh V. H. Le (ORCID: [0009-0009-4743-5806](https://orcid.org/0009-0009-4743-5806))  
-**Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.24962958](https://doi.org/10.5281/zenodo.24962958)  
+**Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.24962957](https://doi.org/10.5281/zenodo.24962957)  
 **Source Problem:** [arXiv:2307.00912](https://arxiv.org/abs/2307.00912)  
 **Read:** [Overview](proof-overview.pdf) · [Research Note](NOTE.pdf) · [Review Guide](REVIEW_GUIDE.md)
+
+## Quick Idea (Overview)
+
+[![Research Overview](OVERVIEW.png)](proof-overview.pdf)
+
+**Download:** [Overview PDF](https://github.com/linh-math-proofs/chakraborti-kim-lee-seo-strongly-rainbow-connected/raw/main/proof-overview.pdf) · [Research Note PDF](https://github.com/linh-math-proofs/chakraborti-kim-lee-seo-strongly-rainbow-connected/raw/main/NOTE.pdf) · [Preview PDFs on Zenodo](https://doi.org/10.5281/zenodo.24962957)
 
 In Section 5 of Hamilton transversals in tournaments (Combinatorica 44(6), 2024; arXiv:2307.00912), Chakraborti, Kim, Lee, and Seo conjectured that every set of n tournaments on n vertices which is strongly rainbow-connected has a transversal Hamilton cycle for every sufficiently large n. We disprove this conjecture by showing that for every n >= 7 there exists a strongly rainbow-connected set of n tournaments on n vertices that has no transversal Hamilton cycle. In addition to the self-contained proof, the main theorem is machine-checked in Lean 4 using only standard axioms.
 
 - **Axioms.** Every verified theorem depends only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). There is no `sorry`, no `native_decide`, and no custom axiom in any proof module (`Defs.lean`, `Solution.lean`, and helper modules); `Challenge.lean` holds `sorry` stubs by design as the challenge specification.
 - **Versions.** Lean `v4.35.0` (`leanprover/lean4:v4.35.0`) and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
-- **Size.** 8 Lean modules (4,684 lines total), including the 115-line standalone specification [`Challenge.lean`](Challenge.lean).
+- **Size.** 5 Lean modules (1,467 lines total), including the 115-line standalone specification [`Challenge.lean`](Challenge.lean).
 
 ## What is proved
 
@@ -46,8 +52,8 @@ See [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md) for the verbatim specification, module 
 
 | check | result |
 |---|---|
-| Lean kernel & Comparator | PASS — verified with `lake build`, `leanchecker`, and `lake comparator --paranoid` (`0` `sorry` in proof modules; axioms: `propext`, `Classical.choice`, `Quot.sound`). |
-| Static anti-cheating scan | PASS (`files=8 violations=0`) — comment-stripped scan for `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, and metaprogramming (`Challenge.lean` target stubs exempt from `sorry` only). |
+| Lean kernel & Comparator | PASS — verified with `lake build`, `leanchecker`, and `lake comparator --paranoid` (`0` `sorry` in proof modules; axioms: `propext`, `Quot.sound`, `Classical.choice`). |
+| Static anti-cheating scan | PASS (`files=5 violations=0`) — comment-stripped scan for `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, and metaprogramming (`Challenge.lean` target stubs exempt from `sorry` only). |
 | Frozen specification digests | `Challenge.lean` `a27357a7dedd2566…`, `Defs.lean` `f0d8ba7693f08f0a…` (full SHA-256 in [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md)). |
 | GitHub Actions preflight | [`.github/workflows/palomar-preflight.yml`](.github/workflows/palomar-preflight.yml) runs Palomar Mechanical Preflight on `main`. |
 | Companion computational sanity check | PASS — [`scripts/verify_alt.py`](scripts/verify_alt.py) (finite/numerical checks accompanying the paper proof, not a formal proof; Python 3 standard library only). |
@@ -78,7 +84,7 @@ python3 scripts/verify_alt.py
 | [`Challenge.lean`](Challenge.lean) | **Trusted specification** (standalone problem definitions, sanity anchors, and target theorem) |
 | [`Defs.lean`](Defs.lean) | Shared definitions imported by proof modules (matching the definitions in `Challenge.lean`) |
 | [`Solution.lean`](Solution.lean) | Top-level Lean 4 proof assembly |
-| [`Lane1HeightDisproof.lean`](Lane1HeightDisproof.lean), [`Lane2Disproof.lean`](Lane2Disproof.lean), [`Lane3Disproof.lean`](Lane3Disproof.lean), [`Lane4LadderDisproof.lean`](Lane4LadderDisproof.lean), [`RainbowBasics.lean`](RainbowBasics.lean) | Supporting Lean 4 proof modules |
+| [`Lane4LadderDisproof.lean`](Lane4LadderDisproof.lean), [`RainbowBasics.lean`](RainbowBasics.lean) | Supporting Lean 4 proof modules |
 | [`comparator.json`](comparator.json) | Comparator target declarations and permitted axiom list |
 | [`formalization.yaml`](formalization.yaml) | Machine-readable formalization metadata (Palomar / Mathlib initiative schema v0.4) |
 | `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | Pinned Lean toolchain and Mathlib dependency versions |
@@ -112,7 +118,7 @@ Citation metadata is also provided in [`CITATION.cff`](CITATION.cff):
   author       = {Linh V. H. Le},
   title        = {Strongly rainbow-connected tournament systems without a transversal Hamilton cycle},
   year         = {2026},
-  doi          = {10.5281/zenodo.24962958},
-  url          = {https://doi.org/10.5281/zenodo.24962958}
+  doi          = {10.5281/zenodo.24962957},
+  url          = {https://doi.org/10.5281/zenodo.24962957}
 }
 ```
