@@ -7,15 +7,18 @@ authors:
   - given-names: "Linh V. H."
     family-names: "Le"
     orcid: "https://orcid.org/0009-0009-4743-5806"
-abstract: "In Section 5 of Hamilton transversals in tournaments (Combinatorica 44(6), 2024; arXiv:2307.00912), Chakraborti, Kim, Lee, and Seo conjectured that every set of n tournaments on n vertices which is strongly rainbow-connected has a transversal Hamilton cycle for every sufficiently large n. We disprove this conjecture by showing that for every n >= 7 there exists a strongly rainbow-connected set of n tournaments on n vertices that has no transversal Hamilton cycle. In addition to the self-contained proof, the main theorem is machine-checked in Lean 4 using only standard axioms."
+abstract: "In Section 5 of Hamilton transversals in tournaments (Combinatorica 44(6), 2024; arXiv:2307.00912), Chakraborti, Kim, Lee, and Seo conjectured that for every sufficiently large n, every strongly rainbow-connected color-indexed family of n tournaments on n vertices (allowing repeated orientations) has a transversal Hamilton cycle. We disprove this conjecture by constructing, for every n >= 7, a strongly rainbow-connected color-indexed family of n tournaments on n vertices (with repeated orientations) that has no transversal Hamilton cycle. In addition to the self-contained proof, the disproof is machine-checked in Lean 4 using only standard axioms."
 license: "Apache-2.0"
 repository-code: "https://github.com/linh-math-proofs/chakraborti-kim-lee-seo-strongly-rainbow-connected"
 date-released: "2026-12-14"
-doi: "10.5281/zenodo.24962958"
+doi: "10.5281/zenodo.24962957"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.24962958"
+    value: "10.5281/zenodo.24962957"
     description: "Zenodo Concept DOI (always resolves to the latest version)"
+  - type: doi
+    value: "10.5281/zenodo.24962958"
+    description: "Zenodo Version 1 DOI (record 24962958)"
 keywords:
   - "mathematics"
   - "Lean 4"

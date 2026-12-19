@@ -2,7 +2,7 @@
 
 This guide is for human readers auditing the formalization on GitHub without installing Lean. The accompanying mathematical exposition is in [`NOTE.pdf`](NOTE.pdf).
 
-- **Permanent archive (Zenodo Concept DOI):** [https://doi.org/10.5281/zenodo.24962958](https://doi.org/10.5281/zenodo.24962958)
+- **Permanent archive:** Zenodo Concept DOI [https://doi.org/10.5281/zenodo.24962957](https://doi.org/10.5281/zenodo.24962957) · Version 1 DOI [https://doi.org/10.5281/zenodo.24962958](https://doi.org/10.5281/zenodo.24962958)
 - **Source problem:** [arXiv:2307.00912](https://arxiv.org/abs/2307.00912)
 - **Pinned toolchain:** `leanprover/lean4:v4.35.0`, Mathlib `56a005855ea1`
 
@@ -148,38 +148,38 @@ end
 |---|---|
 | `ChakrabortiKimLeeSeo2307.IsTournament` | Tournament orientation on a vertex set V |
 | `ChakrabortiKimLeeSeo2307.HasRainbowPath` | Rainbow directed path between two vertices |
-| `ChakrabortiKimLeeSeo2307.IsStronglyRainbowConnected` | Strong rainbow-connectivity of a tournament collection |
+| `ChakrabortiKimLeeSeo2307.IsStronglyRainbowConnected` | Strong rainbow-connectivity of a color-indexed tournament family |
 | `ChakrabortiKimLeeSeo2307.HasRainbowHamiltonCycle` | Existence of a transversal (rainbow) directed Hamilton cycle |
 | `ChakrabortiKimLeeSeo2307.StronglyRainbowConnectedConjecture` | Section 5 conjecture of Chakraborti, Kim, Lee, and Seo (Combinatorica 2024, arXiv:2307.00912) |
-| `ChakrabortiKimLeeSeo2307.ladderRel` | Explicit layered n-tournament counterexample family T^(n) for n >= 7 |
+| `ChakrabortiKimLeeSeo2307.ladderRel` | Explicit layered color-indexed family T^(n) of n tournaments on Fin n (allowing repeated orientations) for n >= 7 |
+| `ChakrabortiKimLeeSeo2307.ladderRel_isTournament` | Every color slice of T^(n) is a tournament |
 | `ChakrabortiKimLeeSeo2307.ladderRel_src` | Lemma 2: T^(n) is strongly rainbow-connected for every n >= 7 |
 | `ChakrabortiKimLeeSeo2307.ladderRel_not_rhc` | Lemma 3: T^(n) has no transversal Hamilton cycle for every n >= 7 |
-| `ChakrabortiKimLeeSeo2307.main_target` | Theorem 1: negative resolution of the Section 5 conjecture (answer = false) |
+| `ChakrabortiKimLeeSeo2307.main_target` | Selected target theorem: negative resolution of the Section 5 conjecture (answer = false, yielding counterexamples at arbitrarily large orders; derived from the stronger n >= 7 family T^(n)) |
 
-- **Formalized scope:** Proves ¬ StronglyRainbowConnectedConjecture (with answer := false), i.e., for every n >= 7 there exists a strongly rainbow-connected collection of n tournaments on Fin n admitting no transversal Hamilton cycle. Checked using only standard Lean axioms (propext, Classical.choice, Quot.sound).
-- **Mechanization boundary:** The full disproof (Theorem 1, Lemmas 1-3) is mechanized in Lean 4 using only standard axioms: Solution.lean assembles the negative settlement from Lane4LadderDisproof.lean and RainbowBasics.lean over Defs.lean. Three additional independent Lean disproof modules (Lane1HeightDisproof.lean, Lane2Disproof.lean, Lane3Disproof.lean) are also included in the repository.
+- **Formalized scope:** The selected theorem `ChakrabortiKimLeeSeo2307.main_target` (with `answer := false`) proves `¬ StronglyRainbowConnectedConjecture`, establishing that counterexamples (strongly rainbow-connected color-indexed families of `n` tournaments on `Fin n`, allowing repeated orientations, with no transversal Hamilton cycle) exist at arbitrarily large orders `n`. Separately, the supporting Lean results in `Lane4LadderDisproof.lean` (`ladderRel`, `ladderRel_isTournament`, `ladderRel_src`, `ladderRel_not_rhc`) prove the stronger all-orders statement giving an explicit counterexample at every order `n ≥ 7`, from which `main_target` is derived. Checked using only standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+- **Mechanization boundary:** The full disproof (Theorem 1 and Lemmas 1–3) is mechanized in Lean 4 using only standard axioms across the 5 Lean modules in this repository (1,467 lines total): `Challenge.lean`, `Defs.lean`, `RainbowBasics.lean`, `Lane4LadderDisproof.lean`, and `Solution.lean`. Three earlier alternative Lean disproof modules (`Lane1HeightDisproof.lean`, `Lane2Disproof.lean`, `Lane3Disproof.lean`) are archived at immutable commit [`8e9ca26823260c035bad0fd6a96c0f2dd19cb7df`](https://github.com/linh-math-proofs/chakraborti-kim-lee-seo-strongly-rainbow-connected/tree/8e9ca26823260c035bad0fd6a96c0f2dd19cb7df) and were pruned from `main` in commit `af3b21c0dacc007883223f20bdb92f2867d5214a` so the submitted tree contains only the active proof chain imported by `Solution.lean`.
 - **Statement divergences from source paper:** None; formalizes the exact Section 5 conjecture from Chakraborti, Kim, Lee, and Seo (Combinatorica 2024, arXiv:2307.00912) verbatim in Challenge.lean (with 0-indexed vertices Fin n corresponding to 1..n in NOTE.pdf).
 
 ## 3. Proof architecture and module map
 
-Defs.lean defines tournaments, rainbow paths, strong rainbow-connectivity, transversal Hamilton cycles, and StronglyRainbowConnectedConjecture (matching Challenge.lean). RainbowBasics.lean establishes walk-to-path reduction, cyclic shift and cut-exit lemmas, and the 3-into-2 pigeonhole contradiction. Lane4LadderDisproof.lean defines the layered tournament family ladderRel for all n >= 7, proves strong rainbow-connectivity via two explicit rainbow spanning paths, and rules out transversal Hamilton cycles via layer-crossing exhaustion and the 3-into-2 color obstruction. Solution.lean exports answer := false and main_target.
+`Defs.lean` defines tournaments, rainbow paths, strong rainbow-connectivity, transversal Hamilton cycles, and `StronglyRainbowConnectedConjecture` (matching `Challenge.lean`). `RainbowBasics.lean` establishes walk-to-path reduction, cyclic shift and cut-exit lemmas, and the 3-into-2 pigeonhole contradiction. `Lane4LadderDisproof.lean` defines the layered color-indexed `n`-tournament family `ladderRel` (allowing repeated orientations) for all `n ≥ 7`, proves strong rainbow-connectivity via two explicit rainbow spanning paths, and rules out transversal Hamilton cycles via layer-crossing exhaustion and the 3-into-2 color obstruction. `Solution.lean` exports `answer := false` and `main_target`.
 
-Total Lean source: **8 modules** (**4,684 lines**).
+Total Lean source: **5 modules** (**1,467 lines**).
 
 | module | lines | key declarations / role |
 |---|---:|---|
 | [`Challenge.lean`](Challenge.lean) | 115 | `cyclicNext` (L11), `IsTournament` (L16), `HasRainbowPath` (L22), `IsStronglyRainbowConnected` (L32), `HasRainbowHamiltonCycle` (L39), `StronglyRainbowConnectedConjecture` (L50), +7 more |
 | [`Defs.lean`](Defs.lean) | 59 | `cyclicNext` (L11), `IsTournament` (L16), `HasRainbowPath` (L22), `IsStronglyRainbowConnected` (L32), `HasRainbowHamiltonCycle` (L39), `StronglyRainbowConnectedConjecture` (L50) |
-| [`Lane1HeightDisproof.lean`](Lane1HeightDisproof.lean) | 1169 | Self-Contained Height-Potential Disproof for All `n ≥ 7` (`Lane 1`) — `lane1_not_stronglyRainbowConnectedConjecture` (L1159) |
-| [`Lane2Disproof.lean`](Lane2Disproof.lean) | 1054 | 1. Closed-Form Infinite Counterexample Family `counterT n` (`n ≥ 7`) — `lane2_not_stronglyRainbowConnectedConjecture` (L1043) |
-| [`Lane3Disproof.lean`](Lane3Disproof.lean) | 994 | Explicit Counterexample Family `TRel n` for all `n ≥ 7` — `isUp` (L12), `TRel` (L26), `not_stronglyRainbowConnectedConjecture` (L984) |
-| [`Lane4LadderDisproof.lean`](Lane4LadderDisproof.lean) | 812 | 1. Closed-Form Singleton-Spine Ladder Counterexample (`n ≥ 7`) — `pairFlip` (L12), `pairFlip_self` (L15), `pairFlip_self_rev` (L19), `pairFlip_comm` (L23), `ladderFlip` (L39), `ladderRel` (L47), +28 more |
-| [`RainbowBasics.lean`](RainbowBasics.lean) | 459 | 1. Tournament Fundamentals & Symmetric Pair-Flip Construction — `IsTournament.irrefl` (L13), `IsTournament.asymm` (L17), `IsTournament.total` (L24), `IsTournament.not_iff` (L30), `IsTournament.op` (L39), `symPair` (L48), +24 more |
+| [`Lane4LadderDisproof.lean`](Lane4LadderDisproof.lean) | 812 | Closed-form singleton-spine ladder counterexample for all `n ≥ 7` — `pairFlip` (L12), `ladderFlip` (L39), `ladderRel` (L47), `ladderRel_isTournament` (L60), `ladderRel_src` (L256), `ladderRel_not_rhc` (L463), `not_stronglyRainbowConnectedConjecture` (L805) |
+| [`RainbowBasics.lean`](RainbowBasics.lean) | 459 | Tournament fundamentals, symmetric pair-flip construction, walk-to-path reduction, and cut-exit / 3-into-2 lemmas — `IsTournament.irrefl` (L13), `IsTournament.asymm` (L17), `IsTournament.total` (L24), `symPair` (L48), +26 more |
 | [`Solution.lean`](Solution.lean) | 22 | `answer` (L11), `main_target` (L14) |
+
+*Historical note:* Three earlier alternative Lean disproof modules (`Lane1HeightDisproof.lean`, `Lane2Disproof.lean`, `Lane3Disproof.lean`) are preserved in git history at immutable commit [`8e9ca26823260c035bad0fd6a96c0f2dd19cb7df`](https://github.com/linh-math-proofs/chakraborti-kim-lee-seo-strongly-rainbow-connected/tree/8e9ca26823260c035bad0fd6a96c0f2dd19cb7df) and are not part of the current tree.
 
 ## 4. Verification checks and anti-cheating scan
 
-- **Static forbidden-token scan:** `files=8 violations=0` (strips Lean comments and string literals, then rejects `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, `csimp`, `skipKernelTC`, `Lean.Elab`, `Lean.Meta`, `IO.`, and `unsafeCast`; `Challenge.lean` target stubs exempt from `sorry` only).
+- **Static forbidden-token scan:** `files=5 violations=0` (strips Lean comments and string literals, then rejects `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, `csimp`, `skipKernelTC`, `Lean.Elab`, `Lean.Meta`, `IO.`, and `unsafeCast`; `Challenge.lean` target stubs exempt from `sorry` only).
 - **Kernel & Comparator replay:** Verified with `lake build`, `leanchecker`, and `lake comparator --paranoid` against `comparator.json`.
 - **CI mechanical preflight:** [`.github/workflows/palomar-preflight.yml`](.github/workflows/palomar-preflight.yml) runs Palomar's independent verification workflow on pushes to `main`.
 - **Companion numerical/finite sanity check:** [`scripts/verify_alt.py`](scripts/verify_alt.py) (Python 3 standard library only) (accompanies the paper proof for finite/numerical cross-checks; not a formal proof).

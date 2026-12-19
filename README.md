@@ -3,7 +3,7 @@
 [![Palomar Mechanical Preflight](https://github.com/linh-math-proofs/chakraborti-kim-lee-seo-strongly-rainbow-connected/actions/workflows/palomar-preflight.yml/badge.svg)](https://github.com/linh-math-proofs/chakraborti-kim-lee-seo-strongly-rainbow-connected/actions/workflows/palomar-preflight.yml)
 
 **Author:** Linh V. H. Le (ORCID: [0009-0009-4743-5806](https://orcid.org/0009-0009-4743-5806))  
-**Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.24962957](https://doi.org/10.5281/zenodo.24962957)  
+**Zenodo Archive:** Concept DOI [https://doi.org/10.5281/zenodo.24962957](https://doi.org/10.5281/zenodo.24962957) · Version 1 DOI [https://doi.org/10.5281/zenodo.24962958](https://doi.org/10.5281/zenodo.24962958)  
 **Source Problem:** [arXiv:2307.00912](https://arxiv.org/abs/2307.00912)  
 **Read:** [Overview](proof-overview.pdf) · [Research Note](NOTE.pdf) · [Review Guide](REVIEW_GUIDE.md)
 
@@ -13,7 +13,7 @@
 
 **Download:** [Overview PDF](https://github.com/linh-math-proofs/chakraborti-kim-lee-seo-strongly-rainbow-connected/raw/main/proof-overview.pdf) · [Research Note PDF](https://github.com/linh-math-proofs/chakraborti-kim-lee-seo-strongly-rainbow-connected/raw/main/NOTE.pdf) · [Preview PDFs on Zenodo](https://doi.org/10.5281/zenodo.24962957)
 
-In Section 5 of Hamilton transversals in tournaments (Combinatorica 44(6), 2024; arXiv:2307.00912), Chakraborti, Kim, Lee, and Seo conjectured that every set of n tournaments on n vertices which is strongly rainbow-connected has a transversal Hamilton cycle for every sufficiently large n. We disprove this conjecture by showing that for every n >= 7 there exists a strongly rainbow-connected set of n tournaments on n vertices that has no transversal Hamilton cycle. In addition to the self-contained proof, the main theorem is machine-checked in Lean 4 using only standard axioms.
+In Section 5 of Hamilton transversals in tournaments (Combinatorica 44(6), 2024; arXiv:2307.00912), Chakraborti, Kim, Lee, and Seo conjectured that for every sufficiently large n, every strongly rainbow-connected color-indexed family of n tournaments on n vertices (allowing repeated orientations) has a transversal Hamilton cycle. We disprove this conjecture by constructing, for every n >= 7, a strongly rainbow-connected color-indexed family of n tournaments on n vertices (with repeated orientations) that has no transversal Hamilton cycle. In addition to the self-contained proof, the disproof is machine-checked in Lean 4 using only standard axioms.
 
 - **Axioms.** Every verified theorem depends only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). There is no `sorry`, no `native_decide`, and no custom axiom in any proof module (`Defs.lean`, `Solution.lean`, and helper modules); `Challenge.lean` holds `sorry` stubs by design as the challenge specification.
 - **Versions.** Lean `v4.35.0` (`leanprover/lean4:v4.35.0`) and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
@@ -34,17 +34,18 @@ The formal statement is fixed in [`Challenge.lean`](Challenge.lean) (115 lines, 
 |---|---|
 | `ChakrabortiKimLeeSeo2307.IsTournament` | Tournament orientation on a vertex set V |
 | `ChakrabortiKimLeeSeo2307.HasRainbowPath` | Rainbow directed path between two vertices |
-| `ChakrabortiKimLeeSeo2307.IsStronglyRainbowConnected` | Strong rainbow-connectivity of a tournament collection |
+| `ChakrabortiKimLeeSeo2307.IsStronglyRainbowConnected` | Strong rainbow-connectivity of a color-indexed tournament family |
 | `ChakrabortiKimLeeSeo2307.HasRainbowHamiltonCycle` | Existence of a transversal (rainbow) directed Hamilton cycle |
 | `ChakrabortiKimLeeSeo2307.StronglyRainbowConnectedConjecture` | Section 5 conjecture of Chakraborti, Kim, Lee, and Seo (Combinatorica 2024, arXiv:2307.00912) |
-| `ChakrabortiKimLeeSeo2307.ladderRel` | Explicit layered n-tournament counterexample family T^(n) for n >= 7 |
+| `ChakrabortiKimLeeSeo2307.ladderRel` | Explicit layered color-indexed family T^(n) of n tournaments on Fin n (allowing repeated orientations) for n >= 7 |
+| `ChakrabortiKimLeeSeo2307.ladderRel_isTournament` | Every color slice of T^(n) is a tournament |
 | `ChakrabortiKimLeeSeo2307.ladderRel_src` | Lemma 2: T^(n) is strongly rainbow-connected for every n >= 7 |
 | `ChakrabortiKimLeeSeo2307.ladderRel_not_rhc` | Lemma 3: T^(n) has no transversal Hamilton cycle for every n >= 7 |
-| `ChakrabortiKimLeeSeo2307.main_target` | Theorem 1: negative resolution of the Section 5 conjecture (answer = false) |
+| `ChakrabortiKimLeeSeo2307.main_target` | Selected target theorem: negative resolution of the Section 5 conjecture (answer = false, yielding counterexamples at arbitrarily large orders; derived from the stronger n >= 7 family T^(n)) |
 
-**Scope:** Proves ¬ StronglyRainbowConnectedConjecture (with answer := false), i.e., for every n >= 7 there exists a strongly rainbow-connected collection of n tournaments on Fin n admitting no transversal Hamilton cycle. Checked using only standard Lean axioms (propext, Classical.choice, Quot.sound).
+**Scope:** The selected theorem `ChakrabortiKimLeeSeo2307.main_target` (with `answer := false`) proves `¬ StronglyRainbowConnectedConjecture`, establishing that counterexamples (strongly rainbow-connected color-indexed families of `n` tournaments on `Fin n`, allowing repeated orientations, with no transversal Hamilton cycle) exist at arbitrarily large orders `n`. Separately, the supporting Lean results in `Lane4LadderDisproof.lean` (`ladderRel`, `ladderRel_isTournament`, `ladderRel_src`, `ladderRel_not_rhc`) prove the stronger all-orders statement giving an explicit counterexample at every order `n ≥ 7`, from which `main_target` is derived. Checked using only standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
-**Mechanization boundary:** The full disproof (Theorem 1, Lemmas 1-3) is mechanized in Lean 4 using only standard axioms: Solution.lean assembles the negative settlement from Lane4LadderDisproof.lean and RainbowBasics.lean over Defs.lean. Three additional independent Lean disproof modules (Lane1HeightDisproof.lean, Lane2Disproof.lean, Lane3Disproof.lean) are also included in the repository.
+**Mechanization boundary:** The full disproof (Theorem 1 and Lemmas 1–3) is mechanized in Lean 4 using only standard axioms across the 5 Lean modules in this repository (1,467 lines total): `Challenge.lean`, `Defs.lean`, `RainbowBasics.lean`, `Lane4LadderDisproof.lean`, and `Solution.lean`. Three earlier alternative Lean disproof modules (`Lane1HeightDisproof.lean`, `Lane2Disproof.lean`, `Lane3Disproof.lean`) are archived at immutable commit [`8e9ca26823260c035bad0fd6a96c0f2dd19cb7df`](https://github.com/linh-math-proofs/chakraborti-kim-lee-seo-strongly-rainbow-connected/tree/8e9ca26823260c035bad0fd6a96c0f2dd19cb7df) and were pruned from `main` in commit `af3b21c0dacc007883223f20bdb92f2867d5214a` so the submitted tree contains only the active proof chain imported by `Solution.lean`.
 
 See [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md) for the verbatim specification, module map, and full trust-base audit.
 
@@ -111,7 +112,7 @@ This repository is licensed under the Apache License, Version 2.0 (SPDX: `Apache
 
 ## Citation
 
-Citation metadata is also provided in [`CITATION.cff`](CITATION.cff):
+Citation metadata (listing Zenodo Concept DOI `10.5281/zenodo.24962957` and Version 1 DOI `10.5281/zenodo.24962958`) is also provided in [`CITATION.cff`](CITATION.cff):
 
 ```bibtex
 @misc{le_2026_chakraborti_kim_lee_seo_strongly_rainbow_connected,

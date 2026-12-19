@@ -3,13 +3,13 @@
 - **Author:** Linh V. H. Le (`Unaffiliated, USA`, ORCID `0009-0009-4743-5806`)
 - **Repository:** <https://github.com/linh-math-proofs/chakraborti-kim-lee-seo-strongly-rainbow-connected>
 - **Source problem:** arXiv:2307.00912
-- **Zenodo DOI:** <https://doi.org/10.5281/zenodo.24962958>
-- **Canonical files:** [`RESEARCH_NOTE.pdf`](RESEARCH_NOTE.pdf) · [`RESEARCH_NOTE.tex`](RESEARCH_NOTE.tex) · [`CITATION.cff`](CITATION.cff)
+- **Zenodo Archive:** Concept DOI <https://doi.org/10.5281/zenodo.24962957> · Version 1 DOI <https://doi.org/10.5281/zenodo.24962958>
+- **Canonical files:** [`NOTE.pdf`](NOTE.pdf) · [`NOTE.tex`](NOTE.tex) · [`CITATION.cff`](CITATION.cff)
 
 ---
 ## Abstract
 
-In Section~5 of *Hamilton transversals in tournaments* (*Combinatorica* 44(6), 2024; arXiv:2307.00912), Chakraborti, Kim, Lee, and Seo conjectured that every set of $n$ tournaments on $n$ vertices which is strongly rainbow-connected has a transversal Hamilton cycle for every sufficiently large $n$. We disprove this conjecture by showing that for every $n \ge 7$ there exists a strongly rainbow-connected set of $n$ tournaments on $n$ vertices that has no transversal Hamilton cycle. In addition to the self-contained proof below, the main theorem is machine-checked in Lean~4 using only standard axioms (archived at <https://github.com/linh-math-proofs/chakraborti-kim-lee-seo-strongly-rainbow-connected>).
+In Section~5 of *Hamilton transversals in tournaments* (*Combinatorica* 44(6), 2024; arXiv:2307.00912), Chakraborti, Kim, Lee, and Seo conjectured that for every sufficiently large $n$, every strongly rainbow-connected color-indexed family of $n$ tournaments on $n$ vertices (allowing repeated orientations) has a transversal Hamilton cycle. We disprove this conjecture by constructing, for every $n \ge 7$, a strongly rainbow-connected color-indexed family of $n$ tournaments on $n$ vertices (with repeated orientations) that has no transversal Hamilton cycle. In addition to the self-contained proof below, the disproof is machine-checked in Lean~4 using only standard axioms (archived at <https://github.com/linh-math-proofs/chakraborti-kim-lee-seo-strongly-rainbow-connected>).
 
 ## Statement
 

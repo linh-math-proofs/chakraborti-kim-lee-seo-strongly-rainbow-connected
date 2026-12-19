@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Strongly rainbow-connected tournament systems without a transversal Hamilton cycle"
-  description: "In Section 5 of Hamilton transversals in tournaments (Combinatorica 44(6), 2024; arXiv:2307.00912), Chakraborti, Kim, Lee, and Seo conjectured that every set of n tournaments on n vertices which is strongly rainbow-connected has a transversal Hamilton cycle for every sufficiently large n. We disprove this conjecture by showing that for every n >= 7 there exists a strongly rainbow-connected set of n tournaments on n vertices that has no transversal Hamilton cycle. In addition to the self-contained proof, the main theorem is machine-checked in Lean 4 using only standard axioms."
+  description: "In Section 5 of Hamilton transversals in tournaments (Combinatorica 44(6), 2024; arXiv:2307.00912), Chakraborti, Kim, Lee, and Seo conjectured that for every sufficiently large n, every strongly rainbow-connected color-indexed family of n tournaments on n vertices (allowing repeated orientations) has a transversal Hamilton cycle. We disprove this conjecture by constructing, for every n >= 7, a strongly rainbow-connected color-indexed family of n tournaments on n vertices (with repeated orientations) that has no transversal Hamilton cycle. In addition to the self-contained proof, the disproof is machine-checked in Lean 4 using only standard axioms."
   authors:
     - "Linh V. H. Le"
   license: "Apache-2.0"
@@ -34,13 +34,13 @@ sources:
     type: "paper"
     location: "https://arxiv.org/abs/2307.00912"
     relationship: "background"
-    note: "Section 5 (p. 15) conjectures that for every sufficiently large n, every strongly rainbow-connected collection of n tournaments on n vertices contains a transversal directed Hamilton cycle. Disproved for every n >= 7."
+    note: "Section 5 (p. 15) conjectures that for every sufficiently large n, every strongly rainbow-connected color-indexed family of n tournaments on n vertices (allowing repeated orientations) contains a transversal directed Hamilton cycle. Disproved by an explicit construction for every n >= 7."
     license: "unknown"
 
 related_formalizations: []
 
 status:
-  scope: "Proves ¬ StronglyRainbowConnectedConjecture (with answer := false), i.e., for every n >= 7 there exists a strongly rainbow-connected collection of n tournaments on Fin n admitting no transversal Hamilton cycle. Checked using only standard Lean axioms (propext, Classical.choice, Quot.sound)."
+  scope: "The selected theorem ChakrabortiKimLeeSeo2307.main_target (with answer := false) proves ¬ StronglyRainbowConnectedConjecture, establishing that counterexamples (strongly rainbow-connected color-indexed families of n tournaments on Fin n, allowing repeated orientations, with no transversal Hamilton cycle) exist at arbitrarily large orders n. Separately, the supporting Lean results in Lane4LadderDisproof.lean (ladderRel, ladderRel_isTournament, ladderRel_src, ladderRel_not_rhc) prove the stronger all-orders statement giving an explicit counterexample at every order n >= 7, from which main_target is derived. Checked using only standard Lean axioms (propext, Classical.choice, Quot.sound)."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -80,6 +80,6 @@ alignment:
       lean: "ChakrabortiKimLeeSeo2307.main_target"
       module: "Challenge"
       status: "proved"
-      note: "Mechanically checked in Lean 4 via Comparator."
+      note: "Selected theorem proving ¬ StronglyRainbowConnectedConjecture (counterexamples at arbitrarily large orders), derived from the supporting n >= 7 construction in Lane4LadderDisproof.lean; mechanically checked in Lean 4 via Comparator."
 
 acknowledgements: "Built on Lean 4 and Mathlib."
